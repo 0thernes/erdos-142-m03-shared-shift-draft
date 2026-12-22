@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.lake/
+paper/*.log
+paper/*.aux
+paper/*.out
+receipt_out/

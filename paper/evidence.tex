@@ -1,0 +1,11 @@
+\section{Verification boundary}
+The two logical directions have different dependencies. The four-site extraction uses the affine comparison, the sign expansion, the marked enlargement and polynomial subgroup covering. The examples use elementary moment cancellation, the rank of a trace pairing, the Frobenius graph and bounded differences. Their error estimates are asymptotic.
+
+\begin{itemize}
+\item \texttt{Merge.lean} checks a finite-sum version of the change of variables in \eqref{eq:merge} over products of $\F_5$, with arbitrary rectangular masks and the extra factor for the unused root.
+\item \texttt{Tags.lean} checks the vanishing-moment test in characteristic five for the progression tags, the exceptional negative terms and the resulting $49/50$ factor. Scaling all four reciprocal product weights by a common nonzero scalar leaves the kernel test unchanged.
+\item \texttt{bridge\_checks.py} checks small paired grids, signed terms and direct trace examples. \texttt{general\_tags.py} verifies the barycentric calculation on slope sets in three small prime fields. Its negative control tests the need for affine tag assignments.
+\item \texttt{selector\_checks.py} checks Frobenius intersections in small fields, a frequency-matching bound and selected numerical parameters of the two constructions.
+\item \texttt{cube\_checks.py} tests the rank calculation on translated cubes, including rank loss for repeated shifts and one additional direction. It does not evaluate an asymptotic norm.
+\end{itemize}
+The checks do not formalize the comparison inequalities, the arbitrary-field separation, rounding or either main theorem. The paper is intended for mathematical review.

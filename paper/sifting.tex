@@ -1,0 +1,147 @@
+\section{An autocorrelation estimate with a logarithmic cost}\label{sec:linear}
+On any finite vector space $V$ over $\F_p$, write
+\[
+ F*H(z)=\E_x F(x)H(z-x),\qquad
+ F\circ H(z)=\E_x F(x)H(x+z)
+\]
+for real functions. For a subspace $W$, let $P_W F(x)=\E_{w\in W} F(x+w)$.
+We combine the iterated sifting argument of Raghavan \cite[Section 3]{rag}
+with the reversible sampling argument of Fei \cite[Sections 2.2--2.4]{fei}.
+The parameter $a$ trades the number of sifting steps against the number
+of convolutions. We allow weights of arbitrary mean because the applications
+include products of translates.
+
+\begin{lemma}[Weighted sifting]\label{lem:sift}
+Fix $0<\delta<1/4$. Suppose $0\le F\le M$ with $M\ge2$, $r\ge1$ integral, and
+$\|F\circ F\|_r>1+\delta$. For each integer $a\ge1$ there is a subspace $W$ with
+\[
+ \codim W\ll_\delta a\left(\left(r+\frac{\log M}{a}\right)\log M\right)^2,
+ \qquad \E(P_WF)^2>1+\delta/2.
+\]
+We use $a=1$ unless specified otherwise.
+\end{lemma}
+
+\begin{proof}
+Write $K=F\circ F$, $\eta=\delta/100$, $\sigma=\|K\|_r$ and
+$T=(r+(\log M)/a)\log M$. First we find two sets $B,C$ of densities
+at least $\exp(-O_\delta(T))$ and a possibly increased $\sigma\ge1+\delta$ such that
+\begin{align}
+ \PP_{x\in B,y\in C}(K(x-y)\ge(1-\eta)\sigma)&\ge 1-\eta,\label{eq:cross}\\
+ \E_{x,y\in D}K(x-y)&\le2^a\sigma\quad(D=B,C).\label{eq:within}
+\end{align}
+For the selection step start on a nonempty $D$ with
+$\sigma=(\E_{x,y\in D}K(x-y)^u)^{1/u}\ge1$, $u\ge1$ integral.
+Take $s=u+\lceil C_\eta\rceil$ with $(1-\eta)^s\le\eta/2$.
+Choose $s$ independent uniform shifts $z_i$ in $V$.
+Given the shifts, include each $x\in D$ in $B$ and in $C$ independently
+with probability $\prod_i(F(x+z_i)/M)$. For a pair $(x,y)$ the probability of
+$x\in B,y\in C$ is $(K(x-y)/M^2)^s$. Thus the product $Z$ of the two
+relative densities has expectation at least $(\sigma/M^2)^s$ by monotonicity
+of norms. The fraction $Z_0$ of all pairs in $D^2$ selected with
+$K(x-y)<(1-\eta)\sigma$ has expectation at most $(\eta/2)\E Z$.
+An outcome with $Z-\eta^{-1}Z_0\ge(\sigma/M^2)^s/2$ gives
+\eqref{eq:cross} and relative densities at least $M^{-2s}/2$.
+
+Start on $V$ with $u=r$. If \eqref{eq:within} fails, repeat on the offending
+set with $u=1$. Each repetition multiplies $\sigma$ by more than $2^a$.
+Since $K\le M^2$, there are at most $2\log_2(M)/a$ repetitions.
+Multiplying the relative density bounds proves the claimed cost.
+
+\paragraph{A distribution of shifts.}
+Put $S=\{K\ge(1-\eta)\sigma\}$, $L(x)=\E_{u\in B}\1_S(u-x)$,
+$\beta=|B|/|V|$, $\gamma=|C|/|V|$ and
+\[
+ k=a+\lceil\log_2(1/\eta)\rceil,\qquad
+ m=\lceil 2\eta^{-2} k\log(2/\gamma)\rceil.
+\]
+Begin with $X_0$ uniform in $V$. At each step $j=1,\dots,k$ draw a fresh
+uniform $Y\in B^m$ and put $Z_j=Y-X_{j-1}$, subtracting in each coordinate.
+Choose $X_j$ uniformly from the nonempty set
+$\{x:Z_j+x\in B^m\}$, using fresh randomness.
+Given $X_{j-1}=x$, the increment $X_j-x$ is obtained by choosing uniformly
+among the $t$ such that $Y+t\in B^m$. Thus the increments are independent
+with a common law whose density relative to uniform we denote by $\nu$.
+In particular
+\begin{equation}\label{eq:nu-cap}
+ \|\nu\|_\infty\le\beta^{-m}.
+\end{equation}
+Indeed within a diagonal translation orbit meeting $B^m$ in $h>0$ tuples,
+each of those tuples gives any prescribed increment with conditional probability
+at most $1/h$. The orbit contributes at most $1/|B|^m$ to its probability.
+There are $|V|^{m-1}$ orbits.
+
+\paragraph{The loss over $k$ steps.}
+Every $X_j$ is uniform. Given $Z_j$, the endpoints $X_{j-1},X_j$
+are independent uniform on the same set, because each admissible pair
+$(X_{j-1},Z_j)$ has probability $1/(|V|\,|B|^m)$.
+Consequently the path including its intermediate tuples $Z_j$ has the
+same law in reverse order. Indeed its probability factors as the
+uniform initial mass times the transition probabilities for
+$(Z_j,X_j)$ given $X_{j-1}$, each unchanged by swapping its endpoints.
+
+Put $M_j=m^{-1}\sum_{i=1}^m\1_S(Z_{j,i})$. Given the history through
+$X_{j-1}$ this is a mean of independent zero-one variables of mean
+$L(X_{j-1})$. For real $t$, the conditional exponential moment of
+$t(L(X_{j-1})-M_j)$ is at most $\exp(t^2/(8m))$. This follows since
+the second derivative of the log moment generating function of a
+zero-one variable is a variance under exponential tilting, at most $1/4$.
+Taylor's formula after centering and independence give the bound.
+Iterating the conditional estimate gives
+\[
+ \E\exp\left(t\sum_{j=1}^k (L(X_{j-1})-M_j)\right)\le e^{kt^2/(8m)}.
+\]
+Reversibility gives the same estimate for $\sum_j(M_j-L(X_j))$ by using
+$-t$ on the reversed path. Cauchy--Schwarz at parameter $2t$ now yields
+\[
+ \E\exp\left(t(L(X_0)-L(X_k))\right)\le e^{kt^2/(2m)}.
+\]
+Conditioning on $X_0\in C$ and applying Jensen gives, for every $t>0$,
+\[
+ \E[L(X_0)-L(X_k)\mid X_0\in C]\le
+ \frac{\log(1/\gamma)}t+\frac{kt}{2m}.
+\]
+At $t=m\eta/k$ the bound is at most $\eta$ by our choice of $m$.
+By \eqref{eq:cross} the conditional mean of $L(X_0)$ is at least
+$1-\eta$, so that of $L(X_k)$ is at least $1-2\eta$.
+Using $K\ge(1-\eta)\sigma\1_S$ gives
+\[
+ \E_{x\in B,y\in C,z\sim\nu^{*k}}K(x-y-z)
+ \ge(1-2\eta)(1-\eta)\sigma,
+\]
+where $\nu^{*k}$ denotes the density of the sum of $k$ independent shifts.
+
+\paragraph{Passing to a subspace.}
+Let $W$ annihilate the characters with $|\widehat\nu|\ge1/2$.
+For completeness, a linearly independent list of $l$ such characters
+gives independent random variables on uniform $V$. Rotate each character
+to have positive mean under $\nu$ and take its real part. Each resulting
+variable has mean zero under uniform measure, range in $[-1,1]$ and mean
+at least $1/2$ under $\nu$. Its uniform log moment generating function is
+at most $t^2/2$ by the tilted variance argument. Jensen under $\nu$,
+\eqref{eq:nu-cap} and independence under uniform measure give
+$e^{tl/2}\le\beta^{-m}e^{lt^2/2}$ for $t>0$. Taking $t=1/2$
+bounds $l\le8m\log(1/\beta)=O_\delta(aT^2)$, giving the claimed
+codimension by the usual Chang argument.
+
+Let $\mu_B,\mu_C$ denote indicators divided by densities.
+The cost of also subtracting an independent uniform $w\in W$ in the
+average of $K$ is at most
+\[
+ 2^{-k}\sum_\xi|\widehat F(\xi)|^2
+       |\widehat{\mu_B}(\xi)\widehat{\mu_C}(\xi)|
+ \le 2^{a-k}\sigma \le\eta\sigma .
+\]
+Indeed the removed modes have $|\widehat\nu|<1/2$.
+Cauchy--Schwarz applies since for $D=B,C$ the sum of
+$|\widehat F|^2|\widehat{\mu_D}|^2$ equals the left side of
+\eqref{eq:within} by Fourier inversion. Hence
+$\max P_W K\ge(1-4\eta)\sigma>1+\delta/2$.
+Finally $P_W K=(P_WF)\circ(P_WF)$ has maximum at zero.
+\end{proof}
+
+We also use, for nonnegative $F,H$ and integer $r\ge1$,
+\begin{equation}\label{eq:two}
+ \|F*H\|_r,\ \|F\circ H\|_r
+ \le \|F\circ F\|_r^{1/2}\|H\circ H\|_r^{1/2}.
+\end{equation}
+For the first bound take the argument as $x+y$, expand the $r$th power of $\E_zF(x+z)H(y-z)$ and use Cauchy--Schwarz in the $r$ copies of $z$. The two resulting squares integrate to the respective autocorrelation moments by taking two independent copies of the root. Reflection gives the second inequality.

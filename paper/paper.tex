@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\usepackage[breaklinks=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{123552}
+\definecolor{teal}{HTML}{006960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Shared shifts and progression counts \quad / \quad M03 v6}
+\fancyhead[R]{\small\color{ink}Research draft \quad $\cdot$ \quad 20 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e_p}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Score}{\operatorname{score}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{teal} M03 v6 \quad / \quad FINITE-FIELD ADDITIVE COMBINATORICS}\par
+\vspace{1.1em}
+\noindent{\LARGE\bfseries\color{ink} What three-term counts on intersections detect\par}
+\vspace{0.55em}
+\noindent{\large Common quadratic slices from four-site deficits and a separation for unrestricted counts\par}
+\vspace{0.8em}
+\noindent{\small Research draft for Alexander Stephen Donahue \enspace$\cdot$\enspace Codex \enspace$\cdot$\enspace 20 December 2026\par}
+\medskip\hrule\medskip
+\noindent\textbf{Status.} Proposed proofs with selected finite and algebraic checks. No external validation, end-to-end formal proof or claim of priority. All results are for a fixed finite field.
+
+\section{Two versions of a shared-shift statistic}
+Fix a prime $p\ge5$, $G=\F_p^n$, $N=p^n$, $a=\1_A$, $\alpha=\E a>0$, $L=2+\log(1/\alpha)$ and $\mu=a/\alpha$. Write $a_h(x)=a(x)a(x+h)$ and $f_h=a_h/\alpha^2$. All expectations use probability normalization. For an affine space $E$ of direction $V$, define for three distinct slopes
+\[
+ T_{s_0,s_1,s_2}(h;E)=\E_{x\in E,y\in V}\prod_{j=0}^2 f_h(x+s_j y).
+\]
+The shift $h$ is shared by the three intersections. In particular $T_{0,1,2}(h;G)$ is the three-term count of $A\cap(A-h)$ divided by $\alpha^6$. It includes the zero progression step.
+
+\begin{theorem}[Extraction from four sites]\label{thm:main}
+Fix $0<u<1$ and an integer $R\ge1$. Suppose distinct slopes $t_0,\ldots,t_3$ satisfy
+\begin{equation}\label{eq:4}
+ \left|\E_{x,y}\prod_{j=0}^3\mu(x+t_j y)-1\right|\ge u.
+\end{equation}
+All constants below may depend on $p,u$. Put $B_*=L^9(L^9+R)$. Either $n\le C L^3$, or there are a set $H_*\subseteq G\setminus\{0\}$ of density at least $\exp(-CB_*)$, two parallel affine spaces $W,W'$ of codimension $c$, and $r$ quadratics $Q$ on $G$ with $c+r\le C L^9$ satisfying the following. For every $h\in H_*$,
+\[
+ W+h=W',\qquad E_h=\{x\in W:Q(x+h)=Q(x)\}
+\]
+has codimension $c+r$ in $G$, and for a constant $\gamma>0$,
+\begin{equation}\label{eq:gain}
+ \E_{E_h} f_h\ge1+\gamma,\qquad
+ T_{s_0,s_1,s_2}(h;E_h)\ge1+\gamma
+ \quad\text{for every distinct triple}.
+\end{equation}
+Let $V$ be the common direction of $W,W'$ and $B_Q$ the polar form of $Q$. For every $1\le t\le r$, rank-$t$ matrix $D\in\F_p^{t\times r}$ and $\gamma_0\in(V^*)^t$,
+\begin{equation}\label{eq:minentropy}
+ \PP_{h\in H_*}\{(B_{(DQ)_j}(\cdot,h)|_V)_{j=1}^t=\gamma_0\}<p^{-tR}.
+\end{equation}
+In particular every nonzero combination has polar rank greater than $R$ on $V$. The list can be empty. On one of $W,W'$, intersecting a level of this same list with an affine space of codimension at most $C L^9 B_*^4$ yields a nonempty set of density of $A$ greater than $(1+\xi)\alpha$, for $\xi>0$.
+\end{theorem}
+
+Writing $\Delta_hQ(x)=Q(x+h)-Q(x)$, our convention is $B_Q(x,h)=\Delta_hQ(x)-Q(h)+Q(0)$. We use $\e(t)=\exp(2\pi i t/p)$ and $\widehat f(\omega)=\E_x f(x)\e(-\omega(x))$. The rank statement concerns $W$ before the last affine refinement. Section \ref{sec:refine} explains how to restore a rank floor afterwards, possibly with fewer equations.
+
+\begin{corollary}[Four-term avoidance]\label{cor:avoid}
+If $A$ has no nonconstant four-term progression, then either $n\le C_p L^3$ or all conclusions of Theorem \ref{thm:main} hold, with constants depending only on $p$ and the displayed dependence on $R$. In particular any fixed polynomial choice of $R$ in $L$ preserves polynomial costs.
+\end{corollary}
+\begin{proof}
+The left count inside \eqref{eq:4} before subtracting one is $p^{-n}\alpha^{-3}$ for slopes $0,1,2,3$. Unless $n=O_p(L)$ it is at most $1/2$. Take $u=1/2$.
+\end{proof}
+
+\paragraph{The complementary result.}
+Can one always take $E_h=G$ in the three-term conclusion for sets with a large four-site deficit? Theorem \ref{thm:negative} gives a negative answer even when the normalized four-term count tends to zero. Every nonzero $h$ can have $T_{0,1,2}(h;G)=1+o(1)$ simultaneously. The construction works for any fixed pattern of $k$ slopes up to the characteristic, with a pair of parallel rows of at most $k-1$ sites each. For $k=4$ the average fourth Fourier moment of the normalized intersections can even diverge while all these three-term counts are accurate (Proposition \ref{prop:next}). These examples contain progressions. They distinguish a large relative deficit from the unrestricted test, leaving the exact-avoidance version of that converse open here.
+
+\paragraph{Method and provenance.}
+Sections \ref{sec:linear}--\ref{sec:grid} adapt the sifting and positive comparison arguments in \cite{rag,fei,oai} and the earlier M03 drafts. Pairing the two roots before making a comparison turns the terminal grid into a bipartite graph of $f_h$. A second affine refinement makes three-term counts large while preserving a basis measurable by the global spectrum. Section \ref{sec:refine} incorporates the exact interpolation argument from M03 v5. We use a frequency graph and the subgroup covering theorem \cite[Theorem 1.1]{ggmt} directly, as in the second proof in v5. See also Appendix C in \cite{ggmt} for derivative graphs. Section \ref{sec:moment} gives a direct high-moment version and compares counts with the actual intersection densities. The proof does not use the proposed all-length density theorem of M03 v4. Sections \ref{sec:negative} and following use a separate construction with tags and trace phases, in the context of uniform sets with few progressions \cite{gowers,dtz}.
+
+\input{sifting}
+\input{rectangle}
+\input{grids}
+\input{extraction}
+\input{moments}
+\input{separation}
+\input{cubes}
+\input{rounding}
+\input{evidence}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{gowers} W. T. Gowers, \emph{A uniform set with fewer than expected arithmetic progressions of length 4}, \href{https://arxiv.org/abs/2004.07598}{arXiv:2004.07598}.
+\bibitem{dtz} M. Deng, J. Tidor and Y. Zhao, \emph{Uniform sets with few progressions via colorings}, \href{https://arxiv.org/abs/2307.06914}{arXiv:2307.06914}.
+\bibitem{scattered} A. Blokhuis and M. Lavrauw, \emph{Scattered spaces with respect to a spread in $\mathrm{PG}(n,q)$}, \href{https://doi.org/10.1023/A:1005283806897}{Geometriae Dedicata 81 (2000), 231--243}.
+\bibitem{ggmt} W. T. Gowers, B. Green, F. Manners and T. Tao, \emph{Marton's conjecture in abelian groups with bounded torsion}, \href{https://arxiv.org/abs/2404.02244}{arXiv:2404.02244}, Theorem 1.1 and Appendix C.
+\bibitem{rs} C. Reiher and T. Schoen, \emph{Note on the theorem of Balog, Szemer\'edi, and Gowers}, \href{https://arxiv.org/abs/2308.10245}{arXiv:2308.10245}, Theorem 1.1.
+\bibitem{fei} Y. Fei, \emph{Improved Almost-Periodicity Bounds and the Bogolyubov--Ruzsa Lemma}, \href{https://arxiv.org/abs/2611.38354}{arXiv:2611.38354}, Section 2.
+\bibitem{rag} R. Raghavan, \emph{Improved Bounds for 3-Progressions}, \href{https://arxiv.org/abs/2603.27045}{arXiv:2603.27045}, Section 3.
+\bibitem{bs} T. F. Bloom and O. Sisask, \emph{The Kelley--Meka bounds for sets free of three-term arithmetic progressions}, \href{https://arxiv.org/abs/2302.07211}{arXiv:2302.07211}.
+\bibitem{km} Z. Kelley and R. Meka, \emph{Strong bounds for 3-progressions}, \href{https://arxiv.org/abs/2302.05537}{arXiv:2302.05537}.
+\bibitem{oai} OpenAI, \emph{Quasipolynomial Bounds for Arithmetic Progressions}, \href{https://mathcommunity.github.io/oai-math-revised/papers/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026/paper.pdf}{research preprint, 23 September 2026}, Appendices C and D.
+\end{thebibliography}
+\end{document}

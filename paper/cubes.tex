@@ -1,0 +1,128 @@
+\subsection{Uniformity of intersections of several translates}\label{sec:cubes}
+The same construction can satisfy a further family of tests. For real $v$ use the convention
+\[
+ \|v\|_{U^r}^{2^r}
+  =\E_{x,y_1,\ldots,y_r}\prod_{\omega\in\{0,1\}^r}
+   v(x+\omega\cdot y).
+\]
+As in the work on uniform sets with few progressions \cite{gowers,dtz}, the uniformity order for the original set is two below the length of the progression. We include simultaneous estimates for intersections indexed by arbitrary distinct translations.
+
+\begin{theorem}[Simultaneous uniformity on translates]\label{thm:cubes}
+The sets of Theorem \ref{thm:negative} can be chosen to satisfy, for each $1\le s\le k-3$ and $r=k-s-1$,
+\[
+ \max_{h_1,\ldots,h_s\ {\rm distinct}}
+ \left\|\prod_{\ell=1}^s\frac{a(\,\cdot+h_\ell)}{\alpha}-1\right\|_{U^r}
+ \le O_p(p^{-c_p D}).
+\]
+We allow increasing $C_p$ and decreasing $c_p$. In particular $\|a/\alpha-1\|_{U^{k-2}}$ decays exponentially in $D$. For $k\ge5$ the estimate includes the $U^{k-3}$ norm of $a_h/\alpha^2-1$ for \emph{every} nonzero $h$.
+\end{theorem}
+\begin{proof}
+Fix the shifts in $E$ and use variables $x,y_1,\ldots,y_r$ in $E$. We claim that all the polynomials
+\[
+ (x+\omega\cdot y+h_\ell)^d,\qquad
+ \ell\in[s],\quad\omega\in\{0,1\}^r,\qquad d=k-2
+\]
+have linearly independent images over $E$ modulo polynomials of degree at most one. To see this, let $A_{\ell,\omega}$ be the coefficients of a putative relation. For $0\le j<s$ and $S\subseteq[r]$ take the coefficient of
+$x^{d-j-|S|}\prod_{i\in S}y_i$.
+Here $d-j\ge r\ge2$. All multinomial factors are nonzero since $d<p$, so
+\[
+ \sum_\ell h_\ell^j\sum_{\omega:\,\omega_i=1\ (i\in S)}
+ A_{\ell,\omega}=0 .
+\]
+The Vandermonde matrix on the shifts is invertible. Each inner sum vanishes separately, hence each coefficient is zero by descending inclusion on the supports of the vertices. This proves the claim for all vertices and hence for every subcollection.
+
+Condition on tags of all $r+1$ variables in the expansion for any subcollection of these sites. Each $A_{\ell,\omega}$ is now a linear combination of the $c_{i,z}$ over $\F_p$, with one selector per coordinate at that site. Independence shows that all $A_{\ell,\omega}$ vanish only for the zero frequency choice. All other terms have a part of degree at least two by the preceding argument. The line estimate above works in any fixed number of variables by choosing a direction on which the leading part is nonzero. The cost of conditioning and absolute coefficients is at most
+$p^{(r+1)a_0}2^{ms2^r}$. Its logarithm is $o(D)$ when $k=4$ and at most a sufficiently small multiple of $D$ for larger $k$ on increasing $C_p$. Thus every such product of weights has average $1+O_p(p^{-c_pD})$.
+
+The rounding argument below applies simultaneously to all these products. Different vertices collide with probability $1/N$ by conditioning on all but one variable where the vertices differ. At a common vertex the shifts are distinct. The total number of products is at most $O_p(N^{k-3})$, and each has $O_p(1)$ sites. After rounding, expand the centered cube product by subsets of vertices. The constant predictions cancel by $(1-1)^{2^r}=0$. Taking the $2^r$th root and decreasing $c_p$ proves the assertion.
+\end{proof}
+
+For $k=4$ the cube assertion concerns $A$ itself. The paired three-term estimate of Theorem \ref{thm:negative} uses the additional selector argument because on two rows the next degree is one. The linear part can then interact with the tags.
+
+\subsection{One more cube direction}
+There is a change at the next order. This also gives an example in which three-term counts on all nonzero intersections are accurate while the fourth moment of the Fourier coefficients of some of those intersections is very large.
+
+\begin{proposition}\label{prop:next}
+Put $B=k-1=d+1$. For the same choice of sets there is a constant $\lambda_T>0$, independent of $m,K,D$, such that
+\begin{align}
+ \|\mu-1\|_{U^B}^{2^B}
+   &=(1+\lambda_T/K^B)^m-1+O_p(p^{-c_p D}),\label{eq:next}\\
+ \E_{h\ne0}\|f_h-1\|_{U^{B-1}}^{2^{B-1}}
+   &=(1+\lambda_T/K^B)^m-1+O_p(p^{-c_p D}).\label{eq:nextpair}
+\end{align}
+In particular both quantities diverge when $k\ge5$, and also when $k=4$ if $m/K^3\to\infty$, for example $m=K^4$.
+\end{proposition}
+
+\begin{proof}
+Use the full $B$-cube with no fixed shifts. For any coefficient relation on the homogeneous powers of degree $d=B-1$, the squarefree argument above gives vanishing subset sums for every proper subset of $[B]$. Only the alternating vector $((-1)^{|\omega|})_\omega$ can remain by descending inclusion. It is indeed a relation, since each monomial misses some direction. Consequently every proper vertex mask has weighted mean $1+O_p(p^{-c_pD})$ by the trace estimate. On the full cube, independence of the $c_{i,z}$ forces the frequencies for each coordinate and each selector value separately to be a multiple of the alternating vector.
+
+For $\nu\in\F_p^\times$ define $A_\nu(t)=\sigma_t/2$ when $t\in T$ and $\nu=\pm w_t$, and zero otherwise. A nonzero multiple $\nu$ at coordinate $i$ requires that the selector there be constant on the whole cube. This has probability $K^{-B}$, because all $B$ direction selectors must vanish. Given this event the coefficient product over vertices is the product of $A_\nu$ on the scalar tag cube, since $A_\nu=A_{-\nu}$. The tags are independent of the selectors. The expected factor for this coordinate is therefore $1+\lambda_T/K^B$, with
+\[
+ \lambda_T=\sum_{\nu\ne0}\|A_\nu\|_{U^B(\F_p)}^{2^B}>0 .
+\]
+For positivity, the second uniformity norm to the fourth power is the sum of fourth powers of Fourier magnitudes by orthogonality. Each higher power average is the average of the preceding power average applied to $v(\cdot)v(\cdot+h)$, with a strictly positive contribution at $h=0$ for any real nonzero $v$. At least one $A_\nu$ is nonzero. Multiplying over the independent coordinates gives the full prediction. The same trace error estimate applies with $B+1$ conditioned variables and $2^B$ sites, after adjusting constants as before.
+
+Include these masks in rounding. In the centered expansion only the full mask has a different main term from one, giving \eqref{eq:next}. For \eqref{eq:nextpair} average over all $h$ first. In the expansion of the centered $(B-1)$-cube each selected vertex contributes the pair of vertices above it with final direction $h$. Again only the full mask has a different main term. Removing $h=0$ changes the average by at most $O_p(N^{-1}\exp(O_p(m)))$, which is absorbed in the error.
+\end{proof}
+
+\subsection{Growth on almost every shift}\label{sec:typical}
+The growth in \eqref{eq:nextpair} need not come from a thin exceptional set. For $t\in\F_p$ put
+\[
+ L_T(t)=\sum_{\nu\ne0}\|A_\nu(\cdot)A_\nu(\cdot+t)\|_{U^d(\F_p)}^{2^d}.
+\]
+Thus $L_T(0)>0$, every $L_T(t)\ge0$ and $\E_t L_T(t)=\lambda_T$ by the cube identity.
+
+\begin{proposition}[Typical shifts]\label{prop:typical}
+For $k\ge5$ and all $h\ne0$, and for $k=4$ outside a set of shifts of density $O_p(p^{-c_pD})$, one can simultaneously arrange
+\begin{equation}\label{eq:typical}
+ 1+\|f_h-1\|_{U^d}^{2^d}
+ =
+ \prod_{i=1}^m\left(1+\frac{\1_{\{z_i(h)=0\}} L_T(t_i(h))}{K^d}\right)
+ +O_p(p^{-c_pD}).
+\end{equation}
+Consequently outside a set of density $O_p(p^{-c_pD}+\exp(-c_p m/K))$,
+\[
+ \|f_h-1\|_{U^d}^{2^d}
+ \ge \exp(c_p m/K^{d+1})-1-O_p(p^{-c_pD}).
+\]
+\end{proposition}
+\begin{proof}
+For $k=4$ discard $h=0$ and the shifts with $\mathcal E_h\ne0$. Any such nonzero shift is a quotient of a nonzero element of $U_0$ by a nonzero linear combination of the $c_{i,z}$, so there are at most $p^{a_0+mK}$ of them. Here $a_0=o(D)$ and $mK\le D/2$.
+
+Fix any remaining shift. Use the $d$-cube with vertices $x+\omega\cdot y$ and their translates by $h$. In the top degree the polynomials on the unshifted vertices are independent by the squarefree coefficient argument. Hence for each $i,z$ the two frequencies above each vertex must be opposite, with absent entries taken as zero. In degree $d-1$, the shifted row alone contributes, with scalar multiplier $dh$. If $d\ge3$ this part must vanish. For $d=2$ each linear coefficient must belong to $U_0$ to survive conditioning, and $\mathcal E_h=0$ again forces vanishing. Thus for each $i,z$ the shifted frequencies must form a multiple of the alternating vector on the $d$-cube, by the same proper-subset calculation as in Proposition \ref{prop:next}. This also annihilates every lower part, including the constant term, since each lower monomial misses a direction.
+
+A nonzero choice at $i$ requires $z_i(h)=0$ and all $d$ direction selectors zero. The latter cost is $K^{-d}$. Given this event the scalar tags on the shifted row differ by $t_i(h)$ from those on the first row. The coefficient product averaged over the tag cube and summed over nonzero multiples gives $L_T(t_i(h))$. The coordinates are independent in this average. Every proper mask obtained by selecting only certain pairs of vertices has just the zero term, so centering subtracts one. The trace estimates apply as before, and rounding below includes all these masks for all nonzero shifts. This proves \eqref{eq:typical}.
+
+For uniform $h$, the number $X$ of coordinates with $(t_i(h),z_i(h))=(0,0)$ has binomial law with mean $m/(pK)$. The estimate $\E e^{-X}\le\exp(-(1-e^{-1})m/(pK))$ shows that $X<m/(2pK)$ has probability at most $\exp(-c_p m/K)$. The displayed lower bound follows by using these factors in \eqref{eq:typical} and bounding the others below by one.
+\end{proof}
+
+\paragraph{Explicit four-term example.}
+For $T=\{0,1,2,3\}$, $w_t$ takes the values $(-1,3,-3,1)/6$ in order. Each of the four active frequencies therefore has two scalar tags in its support. A three-dimensional affine cube in two distinct field elements has at most one nonzero direction. Indeed two nonzero directions already give at least three values. Thus for each frequency exactly $2+2\cdot3=8$ tag cubes contribute to $\|A_\nu\|_{U^3}^8$, each with product $2^{-8}$. This gives
+\[
+ \lambda_T=\frac{1}{8p^4}.
+\]
+Take $m=K^4$ and even $D\ge2mK$ sufficiently large. The relative four-term count is at most $\exp(-\delta_T K^3)+O_p(p^{-c_pD})$. The unrestricted relative three-term counts on nonzero intersections are all within $8/K+O_p(p^{-c_pD})$ of one in the $\alpha^6$ normalization. On a fraction $1-o(1)$ of these shifts,
+\[
+ \sum_{\xi\ne0}|\widehat{f_h}(\xi)|^4\ge\exp(c_p K)
+\]
+after decreasing the constant. Here we used the Fourier formula for $U^2$ and the singleton pair bound to remove the zero frequency of $f_h-1$. The same divergence holds for $a_h/\rho_h$, since $\rho_h/\alpha^2\to1$ uniformly on nonzero shifts.
+
+\subsection{Every individual Fourier coefficient is small}
+The large fourth moment above can coexist with uniform decay of the largest centered coefficient.
+
+\begin{proposition}\label{prop:fourier}
+For $k=4$, in the same construction,
+\[
+ \max_{h\ne0,\,\omega\in G^*}
+ |\widehat{f_h-1}(\omega)|\le \frac{p}{4K}+O_p(p^{-c_pD}).
+\]
+\end{proposition}
+\begin{proof}
+Write $\omega(x)=\operatorname{Tr}(wx)$, and test $f(x)f(x+h)$ from \eqref{eq:weight} against $\e(-\omega(x))$. Condition on the tags of $x$. The twist cannot affect the quadratic term. For it to vanish, at every coordinate the two frequencies must be opposite and use the same selector whenever nonzero. Let $\gamma$ record the shifted frequencies by coordinate and selector. The remaining linear term averages to zero unless
+\[
+ 2h\sum_{i,z} c_{i,z}\gamma_{i,z}-w\in U_0.
+\]
+The solution set is empty or a coset of $\mathcal E_h$, so at most $p$ vectors are possible, determined by $h,w$ before averaging the tags. The zero vector contributes exactly $\1_{\{\omega=0\}}$ after averaging. For any possible nonzero vector using $j\ge1$ coordinates, a particular selector must occur at each of these $j$ coordinates. This costs at most $K^{-j}$ in probability and the absolute coefficient product is $4^{-j}$. Summing proves the bound for the weights. The rounding below includes real and imaginary parts of these twisted tests.
+\end{proof}
+
+For example when $m=K^4$, almost every nonzero shift has both the preceding coefficient bound and fourth moment at least $\exp(c_p K)$ off zero. The number of nonzero contributing frequencies on those shifts is consequently at least $\Omega_p(K^4\exp(c_p K))$.

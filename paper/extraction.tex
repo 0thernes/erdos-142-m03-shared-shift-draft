@@ -1,0 +1,124 @@
+\section{Local three-term counts on the retained slices}\label{sec:refine}
+We upgrade a mean increment to an increment of three-term counts \emph{on a slice}. It is essential to keep a large basis of linear characters in the original group so that later interpolation can reproduce this slice exactly.
+
+\begin{lemma}\label{lem:refine}
+Let $d_0\ge0$ be an integer. Suppose $0\le f\le e^{2L}$ on $G$ has mean at least $1+\epsilon$ on some affine subspace of codimension at most $d_0$, with fixed $0<\epsilon<1$. There are $K=O_{\epsilon,p}(d_0+L^5)$, $\gamma>0$ and an affine subspace $E$ of codimension at most $K$ with the following properties. Its defining linear parts have a basis $\omega$ with $|\widehat f(\omega)|\ge e^{-K}$, and writing $V$ for its direction,
+\begin{equation}\label{eq:upgrade}
+ \E_E f\ge1+\gamma,\qquad
+ \E_{x\in E,y\in V}\prod_{i=0}^2 f(x+t_i y)\ge1+\gamma
+\end{equation}
+for every triple of distinct slopes. For any fixed $\zeta>0$ one may also require that each triple count in \eqref{eq:upgrade} differ from $(\E_E f)^3$ by at most $\zeta(\E_E f)^3$, allowing the cost to depend on $\zeta$.
+\end{lemma}
+\begin{proof}
+For a common threshold $\tau>0$, call a linear functional marked if its coefficient has magnitude at least $\tau$. For an affine cell of codimension $a$, retain a basis of the marked functionals in its annihilator, and their levels on that cell. The resulting larger cell has mean at least the old mean minus $p^a\tau$. This follows by expanding a \emph{conditional} mean into the sum of the $p^a$ Fourier coefficients with their unit phase multipliers. Keeping the span of the marked vectors gives exactly the conditional mean on the larger cell.
+
+Starting with such a marked enlargement, write $b$ for the current mean, always at least $1+\epsilon/2$. In affine coordinates put $F=f/b$ on that cell. It has mean one and cap $e^{2L}$. For each distinct triple, a change of variables to the first and third sites expresses the normalized count as
+\[
+ \E_z F(z)(F_1*F_2)(z),
+\]
+where $F_1,F_2$ are invertible scalar dilates of $F$. Indeed the middle site is $u x+(1-u)y$ with $u,1-u\ne0$ for the independent outside sites $x,y$.
+
+Take a fixed $0<\delta\le\zeta/2$ small enough that $(1+\epsilon/2)^3(1-2\delta)\ge1+\epsilon/4$. Apply Lemma \ref{lem:local} with $m$ sufficiently large of order $O_\epsilon(L)$, $m\ge2L$, and $b=1$ for its sifting parameter. In the flat case the count differs from one by at most $2\delta$ by H\"older and $\|F\|_{2m/(2m-1)}\le2$. If all triples pass, we are done with $\gamma=\epsilon/4$. Otherwise a coset in the current domain of relative codimension at most $C_1 L^4$ has mean of $f$ at least $(1+c_\delta)b$. Indeed the projected normalized weight has maximum at least its second moment, and dilation preserves affine codimension. Apply the marked enlargement to this new cell in the original space. We may extend the preceding marked basis when selecting the new basis because those vectors still belong to the annihilator.
+
+For precision, choose $J=1+\lceil 2L/\log(1+c_\delta/2)\rceil$, $K_0=\lceil d_0+JC_1 L^4\rceil$, and $\tau=p^{-K_0}\min(\epsilon,c_\delta)/4$. Then the first loss is at most $\epsilon/4$ and each later step raises the mean by a factor of at least $1+c_\delta/2$. The cap rules out $J$ such steps. All visited cells have codimension at most $K_0$. Taking $K\ge K_0+\log(1/\tau)$ proves the lemma. Taking $\delta$ smaller if necessary also makes the triple counts differ from $(\E_E f)^3$ by at most any prescribed positive relative error, with the implicit cost depending on that error.
+\end{proof}
+
+\subsection{Putting the original shifts into one list}
+We prove the simultaneous coverage statement from M03 v5 by its graph argument. This route uses the covering form of Marton's conjecture directly and needs no single-phase inverse theorem.
+Write $G^*$ for the linear dual. A map $M:G\to G^*$ is symmetric if $(Mh)(x)=(Mx)(h)$.
+
+\begin{lemma}\label{lem:list}
+Given $0<\sigma,\tau\le1$, there is a list of at most $(2/(\sigma\tau))^{O_p(1)}$ maps
+\[
+ h\longmapsto M h+b,\qquad M=M^{\mathsf T},\quad b\in G^*,
+\]
+such that, except for at most $\sigma N$ values of $h$, every $\omega$ with $|\widehat{a_h}(\omega)|\ge\tau$ is the value at $h$ of at least one listed map.
+\end{lemma}
+
+\begin{proof}
+Put $W(h,\omega)=|\widehat{a_h}(\omega)|^2$. We have $\sum W=N\alpha^2$, $\|W\|_\infty\le\alpha^2$ and
+\begin{equation}\label{eq:self}
+ W(s,\xi)=N^{-1}\sum_{h,\omega}W(h,\omega)\e(\omega(s)-\xi(h)).
+\end{equation}
+Indeed expand the squared modulus and sum over $\omega$ to force the two $x$ variables to differ by $s$. The remaining average is
+$\E_{x,h}a(x)a(x-s)a(x+h)a(x+h-s)\e(-\xi(h))$,
+which is the desired squared modulus by taking independent endpoints.
+
+Let $\Gamma$ be a nonempty graph of one large frequency on each of $\rho N$ distinct shifts, and $E(\Gamma)$ the number of additive quadruples in it. Write $m=|\Gamma|$. Summing \eqref{eq:self} over this graph and applying H\"older gives
+\[
+ \tau^2m\le N^{-1}
+   \Big(\sum W^{4/3}\Big)^{3/4}\big(N^2 E(\Gamma)\big)^{1/4}
+ \le N^{1/4}\alpha^2 E(\Gamma)^{1/4}.
+\]
+Here the unnormalized fourth moment over the $N^2$ characters counts additive quadruples by orthogonality. Thus $E(\Gamma)\ge(\tau/\alpha)^8\rho m^3\ge\tau^8\rho m^3$.
+
+Write $\kappa=\tau^8\rho$. By the Balog--Szemer\'edi--Gowers theorem in \cite[Theorem 1.1]{rs}, a subset $D\subseteq\Gamma$ has size $\gg\kappa m$ and $|D-D|\ll\kappa^{-4}|D|$. Also $|D+D|\le |D-D|^2/|D|$. To see this last estimate choose nonempty $X\subseteq-D$ minimizing $K=|X+D|/|X|$. For any finite $C$, add the translates $X+c$ one at a time. If the already covered part of $X+c$ is $Y+c$, the increase in $|X+D+C|$ is at most $|X+D|-|Y+D|\le K(|X|-|Y|)$. Thus $|X+D+D|\le K|X+D|\le K^2|D|$ by taking $C=D$, which suffices.
+
+By \cite[Theorem 1.1]{ggmt} a coset of a subspace $U\le G\times G^*$ of size at most $|D|$ contains $b_0\ge(\kappa/2)^{O_p(1)}m$ graph points. The first projection of $U$ has size at least $b_0$ by the graph property. The vertical kernel has size at most $m/b_0$. Take a linear section of the first projection, and extend its second component linearly to $G$. The coset is contained in at most $m/b_0$ graphs $Mh+b$. One such graph agrees on at least $b_0^2/m$ points.
+
+\paragraph{Bounding the alternating part.}
+Write $r=\rank(M-M^{\mathsf T})$. On complex functions with the probability inner product use the unitary operators
+$U_h f(x)=\e(-(Mh)(x))f(x+h)$.
+Then
+\begin{equation}\label{eq:twirl}
+ \E_h W(h,Mh+b)\le\alpha^2 p^{-r/2}.
+\end{equation}
+Indeed let $g(x)=a(x)\e(-b(x))$. The positive operator $K$ obtained by averaging the rank-one operators with vectors $U_hg$ has trace $\alpha$, and its quadratic form at $a$ is the left side. The products $U_hU_k$ are scalar multiples of $U_{h+k}$, so $K$ commutes with each $U_h$. Each nonzero eigenspace $E$ of $K$ has dimension at least $p^{r/2}$. To see this, choose representatives for $G/\ker(M-M^{\mathsf T})$. The resulting $p^r$ operators restricted to $E$ are mutually orthogonal in the Hilbert--Schmidt inner product. For distinct representatives $h,k$, conjugating $U_h^*U_k$ by a suitable $U_z$ multiplies it by a nontrivial scalar because the commutator pairing is the alternating part of $M$. Its trace on $E$ is therefore zero. Thus $(\dim E)^2\ge p^r$, and the largest eigenvalue is at most $\alpha p^{-r/2}$. Since $\|a\|_2^2=\alpha$ this proves \eqref{eq:twirl}.
+
+If the affine graph matches $\nu N$ large pairs, then $\nu\tau^2\le\alpha^2 p^{-r/2}$. Split the graph according to the at most $p^r$ values of $(M-M^{\mathsf T})h/2$. On each piece the linear part becomes symmetric, $(M+M^{\mathsf T})/2$. Since $\nu\ge(\rho\tau/2)^{O_p(1)}$, some symmetric affine map matches at least $(\rho\tau/2)^{O_p(1)}N$ pairs.
+
+Start with all large pairs. As long as more than $\sigma N$ shifts still have an uncovered pair, choose one such pair on each of these shifts and apply the preceding argument. Remove all pairs covered by the resulting map. There were at most $N/\tau^2$ pairs initially by Parseval. Each step removes at least $(\sigma\tau/2)^{O_p(1)}N$, proving the simultaneous list bound.
+
+\end{proof}
+
+\subsection{Exact interpolation and concentration}
+
+Let $B$ be a symmetric bilinear form, $b,\ell\in G^*$, $d\in\F_p$. Set
+\begin{equation}\label{eq:shear}
+ B'(x,y)=B(x,y)+b(x)\ell(y)+\ell(x)b(y)-d\ell(x)\ell(y).
+\end{equation}
+This is symmetric, and the correction takes values as a linear map into $\langle b,\ell\rangle$, so its rank is at most two. If $\ell(h)=1$ and $b(h)=d$, then $B'(x,h)=B(x,h)+b(x)$ for \emph{every} $x\in G$. For $q(x)=B'(x,x)/2$ set $Q(x)=q(x)-e\ell(x)$. On these same shifts
+\[
+ \Delta_h Q(x)=B(x,h)+b(x)+q(h)-e.
+\]
+Consequently the equation $B(x,h)+b(x)=z$ is precisely $\Delta_h Q(x)=0$ when $e=z+q(h)$. The possible values of $d,e$ contribute a factor of at most $p^2$ per row. The term $q(h)$ is included even when the original affine equation is homogeneous.
+
+
+Suppose at least $\theta N$ nonzero shifts have prescribed affine cells $E_h$ of codimension at most $K$, with independent defining rows having Fourier magnitude at least $\tau$ for $a_h$. We now require exact matching, following the large-basis case of M03 v5. Define
+\[
+ S=(K+1)(1+\log(1/\theta)+\log(1/\tau)+R).
+\]
+Apply Lemma \ref{lem:list} with $\sigma=\theta/4$. A fraction at least $3/4$ of these shifts survives. By averaging take a common $\ell$ satisfying $\ell(h)=1$ for at least $1/p$ of the survivors. Each defining row has a list index for $B,b$ above, and two labels $d,e$. Append the zero map if necessary. If the list has length $m_0\ge1$, the ordered records number at most $(K+1)(m_0p^2)^K$, allowing zero rows. Pigeonhole one record at cost $\exp(O_p(S))$. On its shifts one common list $Q$ of $j\le K$ quadratics has $\{\Delta_hQ=0\}=E_h$ with the map of differences onto $\F_p^j$.
+
+We regularize using the distribution of the actual shifts. Maintain a set $J$ of surviving shifts, a fixed affine space $W=x_0+V$ of codimension $c$ and a sublist of $r=j-c$ remaining quadratic polynomials. For each $h\in J$ require that $W+h$ be the same space $W'$ and that the differences on $W$ be onto $\F_p^r$ with zero set exactly $E_h$. Initially $W=W'=G$.
+
+If \eqref{eq:minentropy} fails on $J$, take a witnessing $D$ with $t$ rows and retain a fraction at least $p^{-tR}$ on which all the specified linear parts on $V$ are fixed. Pigeonhole also the constant terms $\Delta_h(DQ)(x_0)$, costing at most $p^t$. The resulting $t$ affine equations on $W$ are common to these shifts and jointly onto since the original difference map on $W$ is onto and $D$ has rank $t$. Impose their common zero set to get $W_{\rm new}$ of relative codimension $t$. Choose $t$ pivot coordinates of $D$ giving an invertible minor, and remove these coordinates of the list $Q$.
+
+For any target values in the remaining coordinates there is exactly one assignment to the pivot coordinates making $D$ times the full target zero. Original surjectivity gives a preimage on $W_{\rm new}$. This proves surjectivity there, and the remaining zero set on $W_{\rm new}$ is unchanged since zero targets give zero pivots. Among translates $W_{\rm new}+h$ at most $p^t$ are possible inside $W'$. Retain a most frequent one and recheck \eqref{eq:minentropy} on the surviving shifts. All changes have kept the original $h$ and have preserved $E_h$ exactly.
+
+Each step removes $t$ rows at a total cost of at most $p^{t(R+2)}$. Since the sum of the removed counts is at most $K$, we obtain the claimed size bound. At termination \eqref{eq:minentropy} holds, vacuously if $r=0$. This gives a stronger rank statement than is needed. Put $U=\langle H_*-H_*\rangle\subseteq V$, using the common endpoint coset. The map
+\[
+ U\longrightarrow(V^*)^t,\qquad
+ u\longmapsto(B_{(DQ)_i}(\cdot,u)|_V)_{i=1}^t
+\]
+has rank greater than $tR$. Otherwise the row tuple on $H_*$ would take at most $p^{tR}$ values and one would violate \eqref{eq:minentropy}. The case $t=1$ proves the polar rank assertion even with the second argument restricted to $U$. This excludes rank supported entirely on shift directions that were never observed. No assertion about the rank on $U\times U$ is needed.
+
+
+
+\subsection{Completion of Theorem \ref{thm:main}}
+Apply Lemma \ref{lem:witness}. If removing the zero shift loses more than half the witnesses, then $p^{-n}\ge \frac12 e^{-C_uL^3}$ and the small dimension alternative holds. On each remaining shift apply Lemma \ref{lem:refine} to $f_h=a_h/\alpha^2$. We may take a common $K=O_{p,u}(L^9)$ and $\tau=\alpha^2 e^{-K}$. Since $\log(1/\theta)=O_{p,u}(L^3)$, the interpolation budget satisfies $S=O_{p,u}(L^9(L^9+R))$. The cells are reproduced exactly. In particular both parts of \eqref{eq:upgrade} persist, and the map of differences on $W$ is onto. This proves the simultaneous slice conclusions.
+
+\paragraph{Return to one endpoint.}
+Let $m_0=p^{-c-r}$ be the ambient density of each $E_h$. For $z\in\F_p^r$ set
+$U_z=\1_W\1_{\{Q=z\}}$, $V_z=\1_{W'}\1_{\{Q=z\}}$.
+For every retained $h$,
+$\sum_z U_z(x)V_z(x+h)=\1_{E_h}(x)$,
+so
+\[
+ \sum_z\E_{h\in H_*,x\in G}(\mu U_z)(x)(\mu V_z)(x+h)\ge(1+\gamma)m_0.
+\]
+Choose $0<\xi<1$ with $C_0=(1+\xi)^2$ satisfying $C_0^2\le1+\gamma/2$. Choose $D=O_{p,u}(L^9)$ at least $L$ with $(1+C_0)p^r e^{-D}<\gamma m_0/2$. Put $B=D+\log(N/|H_*|)$. Unless the asserted gain on an endpoint already holds, on every affine cell of codimension at most $C_{\xi,p}B^4D$ we have mean of $\mu U_z$ at most the mean of $(1+\xi)U_z$, and likewise for $V_z$. This follows by intersecting each cell with the indicated atom.
+
+Apply Proposition \ref{prop:rectangle} with $f=\mu U_z$, $g=(1+\xi)U_z$ and tolerance $\xi$. The weights are $\mu V_z$ at $y=x+h$ and the density-normalized indicator of $-H_*$ at $-h$. Both means are at most one and the caps fit. Apply it again with $f=\mu V_z$, $g=(1+\xi)V_z$, and weights $U_z$ at $x$ and the normalized indicator of $H_*$ at $h$. This bounds the preceding sum by $C_0^2m_0+(1+C_0)p^r e^{-D}$, a contradiction. Here $B=O_{p,u}(L^9(L^9+R))$.
+
+If a subsequent restriction lowers the rank of a nonzero combination to at most $R$, partition by at most $R$ linear coordinates through which its quadratic part factors and the remaining affine term. A nonempty part has at least the current density. Impose it affinely and drop one participating equation. At most $r(R+1)$ further dimensions suffice to restore the rank floor on a sublist. This final refinement concerns the increment only. \hfill$\square$

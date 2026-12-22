@@ -1,0 +1,66 @@
+\section{Comparison on rectangles with two size parameters}\label{sec:comparison}
+We use the linear method of \cite[Appendix C]{oai} and keep separate the cap on the function being tested and the caps on the two weights. We first need a consequence of Section \ref{sec:linear}.
+
+\subsection{A local moment alternative}
+For real functions on a vector space $U$ put
+$F*G(z)=\E_t F(t)G(z-t)$, $F\circ F(z)=\E_t F(t)F(t+z)$.
+Write $P_VF(x)=\E_{v\in V}F(x+v)$.
+\begin{lemma}\label{lem:local}
+Let $F,G$ be nonnegative of mean one and bounded by $M\ge1$. Fix $0<\delta<1$ and let $b\ge1$ be any integer. For any sufficiently large integer $m$ in terms of $\delta$, either
+$\norm{F*G-1}_{2m}\le\delta$ or there is a subspace $V\le U$ of codimension $O_\delta(b((m+\log(2M)/b)\log(2M))^2)$ such that
+$\E(P_VD)^2\ge 1+c_\delta$ for $D=F$ or $D=G$, with $c_\delta>0$.
+\end{lemma}
+\begin{proof}
+This is the weighted sifting argument of \cite{km,bs,oai}. For $F_0=F-1,G_0=G-1$, expand the $2m$th moment of $F_0*G_0$ after writing its argument as $x+y$ and the convolution as $\E_t F_0(x+t)G_0(y-t)$. Cauchy--Schwarz in the $2m$ copies of $t$ gives
+\[
+ \norm{F_0*G_0}_{2m}^2\le
+ \norm{F_0\circ F_0}_{2m}\norm{G_0\circ G_0}_{2m}.
+\]
+If flatness fails, for some $D$ the function $X=(D-1)\circ(D-1)$ has $2m$-norm greater than $\delta$. Every moment $\E X^j$ is nonnegative since the Fourier coefficients of $X$ are nonnegative. Choose an integer $r$ with $r\delta>2$ and $q=2mr$. Then
+\[
+ \E(D\circ D)^q=\E(1+X)^q
+ \ge \binom{q}{2m}\delta^{2m}\ge(r\delta)^{2m}=(1+c)^q
+\]
+for $c>0$ fixed. Apply Lemma \ref{lem:sift} with $a=b$, replacing $M$ by $\max(M,2)$ and taking its tolerance smaller than $c$. This proves the alternative.
+\end{proof}
+
+\subsection{The two-cap bound}
+\begin{proposition}\label{prop:rectangle}
+Fix $0<\epsilon<1$, $B\ge D\ge2$, and $0\le f,g\le e^D$. Suppose $\E_T f\le \E_T g$ on every affine subspace $T$ of codimension at most $C_{\epsilon,p}B^4D$. For any nonnegative $H,J$ bounded by $e^B$ with means at most one,
+\begin{equation}\label{eq:rectangle}
+ \E_{x,y}H(x)J(y)[f(x+y)-(1+\epsilon)g(x+y)]\le e^{-D}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $a_*=f-(1+\epsilon)g$. A node evaluates the left side on two translates of a common subspace $U$, with $H,J$ possibly set to zero on selected parts of their domains. All averages use the full translates. If the two means are $u,v$, use the mass $uv$ and the potential $\Phi=(uv)^{1/4}$. Initial mass and potential are at most one. Child coefficients will be nonnegative, multiplying both quantities in the same way as the node value.
+
+Fix $0<\delta<1/8$ with $(1+\epsilon)(1-2\delta)\ge1+2\delta$. Let $\theta>0$ be a small constant to be fixed below. Stop when $uv<\exp(-C_1D)$, since then the node value is at most
+$e^D uv\le \theta e^{-D}\Phi$ for $C_1$ sufficiently large.
+Otherwise $u,v\ge\exp(-C_1D-B)$ because each mean is at most $e^B$. The normalized weights thus have cap $M=\exp(C_1D+2B)$. Take $m=\lceil C_2D\rceil$, $b=\lceil B/D\rceil$ in Lemma \ref{lem:local}. Its codimension cost $D_0$ is $O_{\epsilon,\theta}(B^3D)$ since $\log(2M)=O_\theta(B)$.
+
+Fix $K=64$. If an affine subcell of the first translate of relative codimension at most $D_0$ and relative size $w$ has mean $u_1>Ku$, split off its contribution. Pair that subcell with each coset of the same direction in the second translate. Their child coefficients sum to $w$, their total weighted mass is $wu_1v$, and their total weighted potential is at most $w(u_1v)^{1/4}$ by concavity. Zero the weight on the removed subcell. The potential drops by at least
+\[
+ (uv)^{1/4}-((u-wu_1)v)^{1/4}
+ \ge\tfrac14K^{3/4}w(u_1v)^{1/4}\ge2w(u_1v)^{1/4}.
+\]
+Repeat in either variable using current means, checking the stopping rule after each removal. This finite procedure does not increase the codimension of the remainder. Let $S$ be the weighted potential already split off and $T_0$ the remaining potential. Thus $2S+T_0\le\Phi$.
+
+If still active, normalize the two remaining weights and translate back to $U$, obtaining $F,G$ of mean one. In the flat case of Lemma \ref{lem:local}, $Z=F*G$ satisfies $\|Z-1\|_{2m}\le\delta$. Where $|Z-1|\le2\delta$,
+\[
+ Za_*\le(1+2\delta)(f-g)
+\]
+on the sum translate. On the exceptional set the positive error in this pointwise inequality is at most $C e^D(1+|Z-1|)$. Its expectation is at most $C e^D(1+2\delta)2^{-2m}$ by the moment bound. Taking $C_2$ sufficiently large and using the assumed comparison on the sum translate bounds the node value on this remainder by $\tfrac14 e^{-D}uv$, where $u,v$ are its current means. Charge this to its mass and terminate the remainder.
+
+Otherwise split both translates into cosets of the subspace from Lemma \ref{lem:local}. The ratios $X,Y$ of new means to the current means have expectation one, are at most $K$ and one has variance at least $c_\delta$. For that ratio, say $X$,
+\[
+ 1-\E\sqrt{X}=\tfrac12\E(\sqrt X-1)^2\ge
+ c_\delta/(2(1+\sqrt K)^2).
+\]
+Cauchy--Schwarz gives $\E(XY)^{1/4}\le\lambda_0<1$ with $\lambda_0$ depending only on $\delta$. This split preserves mass. The children of an entire round have total weighted potential at most $\lambda\Phi$ with $\lambda=\max(1/2,\lambda_0)$.
+
+Take $\theta\le(1-\lambda)/4$. Tiny-node charges sum to at most $e^{-D}/4$ by contraction. The flat charges also sum to at most $e^{-D}/4$ because all split operations preserve the sum of the masses and terminated mass is retired. The distinction matters since normalized child means can exceed one. At an unfinished node
+\[
+ e^Duv\le e^{D+3B/2}\Phi .
+\]
+Hence $O_\epsilon(B)$ rounds suffice for a remaining charge of at most $e^{-D}/2$. Total codimension along every branch is at most the number of rounds times $D_0$, as required. This proves \eqref{eq:rectangle}.
+\end{proof}

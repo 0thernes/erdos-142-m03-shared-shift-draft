@@ -1,0 +1,31 @@
+\subsection{Passing to indicator sets}
+Select every point of $G$ independently with probability $2^{-m}f(x)$. For every test just considered, with $l$ sites, the expected raw average differs from $2^{-ml}$ times its weighted average by $O_p(1/N)$. A repeated point among distinct slopes forces a unique value of $y$ for each pair of sites. Coincident slopes across rows cannot give equal points when $h\ne0$. The same reasoning handles the full single-row pattern and density. For the cube tests, different vertices impose a nontrivial linear equality in the direction variables on collision. Distinct copies of one vertex have distinct shifts.
+
+Let $J_p$ bound the number of sites in any test, for instance $J_p=p2^p$. Changing one membership bit affects any raw average by at most $J_p/N$, since each individual site is uniform in $G$. The bounded differences bound gives tail at most $2\exp(-2N t^2/J_p^2)$ at distance $t$ from the expectation. To recall the argument, expose the independent bits consecutively. The increments of the conditional expectation martingale have conditional range length at most $J_p/N$. Their centered exponential moments at parameter $v$ are at most $\exp(v^2(J_p/N)^2/8)$ by the tilted variance argument of Section \ref{sec:linear}. Iterate, apply Markov and optimize both signs. Taking $t=N^{-1/3}$ allows a union bound over all $O_p(N^{k-3})$ tests. Choose one successful outcome.
+
+The resulting density differs from $2^{-m}$ by $O_p(p^{-c_pD})$. Add or delete enough points to reach the nearest possible cardinality to $2^{-m}N$. The preceding bounded change estimate bounds the effect on every raw count by $O_p(p^{-c_pD})$. Dividing by $\alpha^l$ and replacing the density factors by the final ones cost at most $\exp(O_p(m))$, absorbed by decreasing $c_p$. This completes Theorems \ref{thm:negative}, \ref{thm:cubes} and Proposition \ref{prop:next} for genuine sets.
+
+\subsection{The zero shift and high moments}
+For the indicated sets, the single-row estimates imply
+\[
+ Z_k(0)=(1+o(1))\alpha^{-(k-1)}.
+\]
+For the lower bound take both rows equal of length $k-1$. For the upper bound discard the shorter row from the raw indicator product and use the single-row estimate on the other. Thus for every real $q\ge1$,
+\begin{equation}\label{eq:zero}
+ N^{-1/q}Z_k(0)\le\|Z_k\|_q\le N^{-1/q}Z_k(0)+\max_{h\ne0} Z_k(h).
+\end{equation}
+In particular taking $D\ge 2^m$ as well makes the right side $o(1)$ for every $q$ bounded by a fixed polynomial in $\log(1/\alpha)$. If $h$ is required to be nonzero, \eqref{eq:allh} gives even the supremum bound. Also $\E a_h=(1+o(1))\alpha^2$ uniformly on nonzero shifts by the one-site pair. For $k=4$ this proves the same convergence of the three-term statistic when normalized by the cube of the actual intersection density, for nonzero shifts.
+
+For instance when $k=4$, $m=K\lceil\log K\rceil$ gives $O_p(\log L/L)$ error at every nonzero shift and full relative count at most $K^{-\delta_T}+O_p(p^{-c_pD})$. Choosing $m=K^2$ instead gives error $O_p(L^{-1/2})$ and full relative count at most $\exp(-\delta_T\sqrt m)+O_p(p^{-c_pD})$.
+
+\begin{corollary}[A stronger power saving with sparse exceptions]\label{cor:exception}
+At $k=4$, if exceptions are allowed on a fraction $p^{-D}$ of shifts, the construction can have $\Lambda_T(a/\alpha)=(1-\delta_T)^m+O_p(p^{-c_pD})$ and $\max Z_4(h)=O_p(p^{-c_pD})$ outside the exception. Here one can take ambient dimension $D+m$ and $D\ge m^6$. The high-moment conclusion still holds for $D\ge2^m$.
+\end{corollary}
+\begin{proof}
+Use $G=\F_p^m\times \F_{p^D}$, the first component for the scalar tags and no selectors. Use $m$ independent field coefficients for the powers of the second component. Conditioning on the tags now leaves the field variables completely unrestricted. The quadratic part again requires vanishing of the combined moments. If the field component of the shift is nonzero, linear orthogonality forces the separate moments of orders zero and one to vanish. This gives the uniform estimate outside the subgroup of shifts with zero field component. The full count uses the same calculation with $K=1$, followed by the same rounding. For the exceptional shifts use the bound from discarding one row as in \eqref{eq:zero}, now with $p^{-D/q}$ in place of $N^{-1/q}$ in the upper bound.
+\end{proof}
+
+Enlarge $C_p$ so both $c_p C_p\log p$ and $C_p\log p-(k-1)\log 2$ are greater than $-\log(1-\delta_T)$ for all patterns under consideration. These are examples with a large relative deficit. They still have nonconstant copies of the full pattern. Indeed the leading term in \eqref{eq:negativecount} is at least $\exp(-O_p(m))$ and the normalized contribution from $y=0$ is $\alpha^{1-k}/N$, exponentially smaller in $D$. The examples do not settle the implications of exact avoidance by themselves.
+
+\subsection{Why restricting to the extracted slice matters}
+Specialize to $T=\{0,1,2,3\}$. For all large $m$, the deficit is at least $1/2$. Taking $D\ge2^m$ rules out the small dimension alternative in Theorem \ref{thm:main}. Also the estimate for the pair of singleton rows $S=U=\{0\}$ gives $\E a_h/\alpha^2=1+o(1)$ uniformly for $h\ne0$. Theorem \ref{thm:main} therefore supplies a collection of nonzero shifts with a common quadratic description of affine slices on which the local three-term count exceeds the ambient benchmark $\alpha^6$ by a fixed factor. On every one of these shifts the corresponding unrestricted statistic tends to one. The same set thus exhibits both sides of the distinction.

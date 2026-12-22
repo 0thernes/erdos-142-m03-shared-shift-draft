@@ -1,0 +1,65 @@
+\section{High moments and the density of the intersection}\label{sec:moment}
+For each shift put $b_h=\E f_h=\rho_h/\alpha^2$, where $\rho_h=|A\cap(A-h)|/N$. Define $T(h)=T_{0,1,2}(h;G)$. The following version takes a moment on any prescribed collection of nonzero shifts. We use the same shift in all copies of the statistic.
+
+\begin{theorem}[A moment on prescribed shifts]\label{thm:moment}
+Fix $p\ge5$, $0<u<1$, $R\ge1$ integral and $0<\zeta<1/2$. Let $H\subseteq G\setminus\{0\}$ have density $\theta>0$ and let $q\ge1$ be real. Suppose
+\[
+ \|T-1\|_{L^q(H)}\ge u\qquad\text{or}\qquad
+ \|T-b_h^3\|_{L^q(H)}\ge u.
+\]
+Put $P=qL+\log(2/\theta)$ and $S=L^5(L^5+P+R)$. One of the following holds, with constants depending only on $p,u,\zeta$.
+\begin{enumerate}
+\item On an affine space of codimension $O(L^2P^2)$ the density of $A$ is at least $(1+c_0)\alpha$ for a constant $c_0>0$.
+\item There is a set $H_*\subseteq H$ of ambient density at least $e^{-CS}$ for which all conclusions about $W,W',Q,E_h$ in Theorem \ref{thm:main} hold with $c+r\le C L^5$, and the final affine cost on one endpoint is at most $C L^5 S^4$. For each retained $h$ we have $|b_h-1|\le\zeta$. Writing $\rho_{h,E}=\E_{x\in E_h}a_h(x)$, for every distinct triple $s=(s_0,s_1,s_2)$ we have
+\begin{align}
+ \rho_{h,E}&\ge(1+c')\rho_h,\label{eq:actual}\\
+ \alpha^6 T_s(h;E_h)&\ge(1+c')\rho_h^3,\qquad
+ \left|\frac{\alpha^6 T_s(h;E_h)}{\rho_{h,E}^3}-1\right|\le\zeta.\label{eq:actual3}
+\end{align}
+Here $T_s=T_{s_0,s_1,s_2}$ and $c'>0$. The same lower bounds against $\alpha^2,\alpha^6$ in \eqref{eq:gain} still hold.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both discrepancies are bounded by $2e^{6L}$ since $0\le f_h\le e^{2L}$. Thus on a subset $H_0\subseteq H$ of ambient density at least $e^{-C_u P}$ the chosen discrepancy is at least $u/2$. Indeed the part with smaller discrepancy contributes at most $(u/2)^q$ to the $q$th power of the norm, so the relative measure of the rest is at least $(u/(4e^{6L}))^q$.
+
+We record how to remove shifts with distorted intersection density. For any fixed $\eta\in(0,1/2)$ apply Lemma \ref{lem:local} to $\mu$ and $\mu(-\cdot)$ at tolerance $\eta/2$ with $m=\lceil C_{u,\eta}P\rceil$ and sifting parameter one. Their convolution at $h$ is $b_h$. A projected second moment at least $1+c$ gives the first alternative, since the projected mean is one and its maximum is at least its second moment. The codimension is $O(L^2P^2)$. Otherwise Markov's inequality shows
+\begin{equation}\label{eq:rare}
+ \PP_{h\in G}(|b_h-1|>\eta)\le 2^{-2m}.
+\end{equation}
+Take the constant in $m$ large enough that at least half of $H_0$ remains.
+
+Choose $\eta\le\zeta$ sufficiently small that $|b_h^3-1|\le u/8$ on these shifts. Then $|T(h)-b_h^3|\ge 3u/8$ in both cases. With $F=f_h/b_h$ we have $0\le F\le 2e^{2L}$ and $\E F=1$, and its three-term count differs from one by at least $u/16$ since $b_h\le3/2$. The two outside sites give the convolution representation used in Lemma \ref{lem:refine}. Use Lemma \ref{lem:local} on the two dilates, with tolerance $u/64$, $m'=\lceil C_u L\rceil$ and sifting parameter one. Flatness would imply error at most $u/32$ by H\"older. Hence some affine subspace of codimension $O_u(L^4)$ has mean of $F$ at least $1+\kappa_u$ for a fixed $\kappa_u>0$. Taking $\eta$ smaller if necessary gives mean of $f_h$ at least $1+\kappa_u/2$ there. All these constants can be fixed before applying \eqref{eq:rare}.
+
+Apply Lemma \ref{lem:refine} with initial codimension $O_u(L^4)$, a fixed gain depending only on $u,p$ and relative error $\zeta$. This gives the marked cells with $K=O(L^5)$ and common increment $\gamma>0$. Choose $\eta$ also small enough that $(1+\gamma)/(1+\eta)^3>1+\gamma/2$. This gives \eqref{eq:actual} and \eqref{eq:actual3} with $c'=\gamma/2$. The estimates use three distinct slopes and steps in the direction space of the marked cell.
+
+Finally interpolate these cells as in Section \ref{sec:refine}, with marking threshold $\alpha^2 e^{-K}$ and log reciprocal shift density $O(P)$. The cost there is $O(S)$. In the endpoint comparison take $D=O(L^5)$, so the weight parameter is $O(S)$ and the final cost is $O(L^5 S^4)$. The exact matching keeps both estimates on every selected shift.
+\end{proof}
+
+\begin{corollary}[Actual intersection density for four sites]\label{cor:actual}
+Under the hypothesis of Theorem \ref{thm:main}, for any fixed $0<\zeta<1/2$ one has its small dimension alternative, an affine density increment by a fixed factor at codimension $O(L^8)$, or its full extraction conclusion with $|b_h-1|\le\zeta$ and \eqref{eq:actual}--\eqref{eq:actual3} on every retained shift. Constants may additionally depend on $\zeta$.
+\end{corollary}
+\begin{proof}
+Start with the shifts of Lemma \ref{lem:witness} and discard zero as in Theorem \ref{thm:main}. In \eqref{eq:rare} take $m=\lceil C_{p,u,\eta}L^3\rceil$ to discard at most half of what remains unless an affine increment occurs. Here the projected second moment costs $O(L^8)$. Apply the marked refinement with relative error $\zeta$ and choose $\eta$ as in the proof above. The rest of the proof of Theorem \ref{thm:main} is unchanged.
+\end{proof}
+
+The gain in \eqref{eq:actual3} is relative to the cube of the density on the entire intersection. On the selected slice the count is within relative error $\zeta$ of the cube of its own density. These are compatible because the slice has higher density.
+
+\subsection{Why the denominator matters}
+The absolute discrepancies in Theorem \ref{thm:moment} are essential for the conclusion as stated. Even requiring every nonzero intersection to be nonempty does not suffice for a ratio moment.
+
+\begin{proposition}\label{prop:ratio}
+For fixed $p\ge5$ there are sets of density $\alpha=1/p+o(1)$ in $\F_p^n$, $n\to\infty$, with $\rho_h>0$ for all shifts and
+\[
+ \E_{h\ne0}\left|T(h)/b_h^3-1\right|\ge 1-1/p-o(1).
+\]
+Nevertheless on every nonempty atom defined by at most $\lfloor n/10\rfloor$ affine or quadratic equations the density of $A$ is $\alpha+o(1)$ uniformly.
+\end{proposition}
+\begin{proof}
+Write $G=\F_p\times\F_p^{n-1}$. Include the full fibre over zero and one independently uniform point over each other base point. Then $|A|=N/p+p-1$. Every shift is a difference, by taking one endpoint in the full fibre. For any nonzero vertical shift the intersection is exactly the full fibre, of density $p/N$. Its three-term count is $(p/N)^2$, giving ratio $N/p$. The $p-1$ vertical shifts alone give the lower bound. Even omitting zero progression steps would leave a positive constant lower bound since the fibre has $p$ points.
+
+A nonempty atom $B$ given by $a$ affine and $r$ quadratic equations has density at least $p^{-a-2r}$. Indeed its indicator is a product of factors $1-P^{p-1}$ for the equations $P=0$. Reduce exponents by $X^p=X$. Any nonzero reduced polynomial of degree at most $e$ is nonzero on at least a fraction $p^{-e/(p-1)}$ of the space. Induct on the variables using the leading power $j$ of the last variable. The leading coefficient has degree at most $e-j$ and above its nonzero values the fraction is at least $1-j/p\ge p^{-j/(p-1)}$ by concavity of $\log(1-j/p)$ on $[0,p-1]$.
+
+For the stated atoms $|B|\ge N^{4/5}$. Their expected counts in $A$ differ from $|B|/p$ by at most $p$. Changing one label changes any count by at most one. The bounded differences estimate proved below gives probability at most $2\exp(-2N^{2/5})$ of an error greater than $N^{7/10}$ from expectation. There are at most $\exp(O_p(n^3))$ systems to consider by counting coefficients. A union bound gives the required outcome.
+\end{proof}
+With $H=G\setminus\{0\}$, $q=R=1$ and fixed tolerances the costs in Theorem \ref{thm:moment} would be bounded independently of $n$. Both alternatives require a fixed density gain on an atom, so the proposition disproves the analogous implication with only the ratio hypothesis.

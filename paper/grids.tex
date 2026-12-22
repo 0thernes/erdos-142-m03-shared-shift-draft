@@ -1,0 +1,77 @@
+\section{Paired grids and four sites}\label{sec:grid}
+The sign detector and pivot argument here are drawn from \cite[Appendix D]{oai}. We retain the pairing of the two root variables in every selected cell. Preserving that pairing is what produces a statistic on a single intersection.
+
+\subsection{Deleting an edge}
+For a mask $E\subseteq[q]\times[q]$ write
+\[
+ K_E(f)=\E_{x_1,\ldots,x_q,y_1,\ldots,y_q}
+              \prod_{(i,j)\in E}f(x_i+y_j).
+\]
+\begin{lemma}\label{lem:edge}
+Fix $\delta>0$ and $C_0\ge1$. For $q\le C_0 L$, suppose $0\le f\le e^{2L}$ and every affine subspace of codimension at most $K=C L^9$ has mean of $f$ at most $1+\epsilon$. Then $K_E(f)\le(1+\delta)^{|E|}$ for every mask, with $\epsilon>0$ small and $C$ large in terms of $C_0,\delta,p$.
+\end{lemma}
+\begin{proof}
+Choose $\eta,\epsilon>0$ small and take $D=2L+C_1$, $B=qD+\log(2/\eta)$ in Proposition \ref{prop:rectangle} with $g=1+\epsilon$. Choose $C_1$ so
+\[
+ ((1+\epsilon)^2+e^{-D})(1+\eta)^2\le1+\delta .
+\]
+These parameters are paid for by $K$ since $B=O(L^2)$. For any edge $(i,j)$ condition on all variables except $x_i,y_j$. The other incident edges yield weights $H(x_i),J(y_j)$ each bounded by $e^{2Lq}$, leaving a nonnegative product $Z$ on the untouched variables. Apply the proposition with normalized weights $(H+\eta)/(\E H+\eta)$ and $(J+\eta)/(\E J+\eta)$, which are capped by $e^B$. Nonnegativity gives
+\[
+ \E_{x_i,y_j} H(x_i)J(y_j) f(x_i+y_j)
+ \le ((1+\epsilon)^2+e^{-D})(\E H+\eta)(\E J+\eta).
+\]
+Multiply by $Z$ and integrate the other variables. The four terms on the right correspond to deleting the edge, deleting one of the two incident stars, or deleting both. Their coefficients before the common multiplier sum to $(1+\eta)^2$. Every remaining mask has at most $|E|-1$ edges. Induct from the empty mask.
+\end{proof}
+
+\subsection{The exact change of variables}
+Put $\mu=a/\alpha$ and $f_h(x)=\mu(x)\mu(x+h)$. For every mask,
+\begin{align}
+ &\E_{X_1,X_2,z,y}\prod_{(i,j)\in E}
+ \mu(X_1+z_i+y_j)\mu(X_2+z_i+y_j)
+   =\E_h K_E(f_h).\label{eq:merge}
+\end{align}
+Indeed $h=X_2-X_1$ and $x_i=X_1+z_i$ give an invertible transformation when $X_1$ is retained, and $X_1$ then drops out. The same statement for a single long axis with $b$ selected cells gives $\E_h(\E f_h)^b$.
+
+\begin{lemma}\label{lem:witness}
+Suppose four distinct slopes have normalized count differing from one by at least $u>0$, namely
+\[
+ \left|\E_{x,y}\prod_{i=0}^3\mu(x+t_i y)-1\right|\ge u .
+\]
+Then on a set of shifts of density at least $\exp(-C_u L^3)$ there exists an affine subspace of codimension at most $C_u L^9$ on which $f_h$ has mean greater than $1+\epsilon_u$, for constants also depending on $p$. The shifts at this stage may include zero.
+\end{lemma}
+\begin{proof}
+We prove the contrapositive, simultaneously controlling every subcount. For at most two sites the count is one by linear independence. Suppose we want error less than $\tau$ on an $m$-site subcount, $m=3,4$, where $0<\tau<1/2$. Request error at most $\tau/18$ on all its proper subcounts. Use this prescription backwards from $\tau=\min(u/2,1/4)$ at four sites. There are finitely many tolerances and all constants below may be chosen for the smallest one.
+
+For each $m$ choose two sites as the final pair and call the other $d=m-2$ sites pivots with slopes $u_1,\ldots,u_d$. At the final pair use
+\[
+ B(U,V)=UV\quad\text{for a surplus},\qquad
+ B(U,V)=(3+3U+3V-UV)/8\quad\text{for a deficit}.
+\]
+The pivot factors stay unchanged. If the desired bound fails, the modified count $I_0$ is at least $1+\tau/16$. For the deficit this follows from $\frac98(1-\tau/18)-\frac18(1-\tau)=1+\tau/16$.
+
+Choose $q$ the least even integer at least $C_0L$, with $C_0$ large. After removing $j$ pivots, $I_j$ is the expectation of a product over $[q]^j$ of the remaining pivot factors and $B$ at the final pair. The site of slope $t$ in cell $\beta$ has argument
+\[
+ x+ty+\sum_{b=1}^j(t-u_b)z_{b,\beta_b},
+\]
+with all underlying variables uniform and independent. At the next pivot write $w=x+u_{j+1}y$. Its entire product $D_*$ depends only on $w,z$. With $F$ the remaining product, H\"older gives
+\[
+ |I_j|\le \|D_*\|_{q/(q-1)}
+        \left(\E_{w,z}|\E_y F|^q\right)^{1/q}
+        =\|D_*\|_{q/(q-1)} I_{j+1}^{1/q}.
+\]
+Indeed the even power expands with $q$ independent copies of $y$, represented as $y+z_{j+1,i}$ using one fresh common $y$ and independent shifts, then $x=w-u_{j+1}y$. Only $j=0,1$ occur. The pivot product has mean one in both cases. For $j=1$ condition on $w$ and use the $q$ independent shifts with a nonzero coefficient. As the cap is $e^{Lq^j}$, the norm costs at most $\exp(Lq^j/q)$.
+
+At the end the two root variables $x+ty$ at the final slopes are independent uniform. Take $b=1$ for surplus and $b=1/4$ for deficit. For a uniform sign $\sigma$ put
+\[
+ \nu_\pm(U,\sigma)=1+(b\pm\sigma\sqrt{b(1-b)})(U-1).
+\]
+Then $\E_\sigma\nu_+(U,\sigma)\nu_-(V,\sigma)=B(U,V)$ and $\E_\sigma\nu_\pm(U,\sigma)\nu_\pm(V,\sigma)=1-b+bUV$.
+Use independent signs for cells, integrate the two roots separately and apply Cauchy--Schwarz in signs and shifts to the two resulting functions. Each square uses two independent copies of the corresponding root, with shifts shared. Averaging signs expands it into a convex combination of paired masks, since each cell contributes $1-b+bUV$. Each shift coefficient in a given square is a fixed nonzero scalar and can be rescaled away.
+
+Suppose the asserted failure of affine uniformity occurs with probability less than $e^{-C_uL^3}$. On the good shifts apply Lemma \ref{lem:edge} with $C_0+1$ for $d=2$, or the mean bound for $d=1$. By \eqref{eq:merge} each mask average is at most
+\[
+ (1+\delta)^{q^d}+\exp(2L q^d-C_u L^3)
+ \le (1+2\delta)^{q^d}
+\]
+by taking $\epsilon_u\le\delta$ sufficiently small and $C_u$ large, after $q$ and $\delta$ are chosen. The second term bounds even the zero shift if exceptional. Thus $|I_d|\le(1+2\delta)^{q^d}$. Taking successive roots gives $|I_0|\le\exp(dL/q)(1+2\delta)$. First choose $C_0$ large, then $\delta$ small, to make this strictly less than $1+\tau/16$. This is the required contradiction.
+\end{proof}
