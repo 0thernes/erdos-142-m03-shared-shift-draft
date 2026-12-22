@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you reference this working paper or its companion checks, please cite it using the metadata below."
 type: software
 title: "What Three-Term Counts on Intersections Detect (M03 v6 Working Draft & Companion Checks)"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-21"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/erdos-142-m03-shared-shift-draft"

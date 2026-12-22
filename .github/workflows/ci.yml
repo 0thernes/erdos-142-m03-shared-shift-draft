@@ -39,7 +39,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib, re, sys
-          bad = re.compile(r'0thernes LLC|C:\\Users|L:\\Erdos', re.I)
+          bad = re.compile('|'.join(['0thernes' + ' LLC', r'C:\\' + 'Users', r'L:\\' + 'Erdos']), re.I)
           for p in sorted(pathlib.Path('.').rglob('*')):
               if p.is_file() and '.git' not in p.parts and p.suffix.lower() != '.pdf':
                   txt = p.read_text(encoding='utf-8', errors='replace')
